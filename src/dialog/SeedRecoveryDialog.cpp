@@ -229,9 +229,18 @@ void SeedRecoveryDialog::checkSeed() {
 
             crypto::secret_key key;
             try {
-                polyseed::data seed(POLYSEED_MONERO);
-                seed.decode(seedString.toStdString().c_str());
-                seed.keygen(&key.data, sizeof(key.data));
+                // The coin ID is part of the checksum and of key derivation. Try the registered
+                // WOWNERO ID, then the MONERO ID that wowlet used up to 5.1.5.
+                try {
+                    polyseed::data seed(POLYSEED_WOWNERO);
+                    seed.decode(seedString.toStdString().c_str());
+                    seed.keygen(&key.data, sizeof(key.data));
+                }
+                catch (const polyseed::error&) {
+                    polyseed::data seedLegacy(POLYSEED_MONERO);
+                    seedLegacy.decode(seedString.toStdString().c_str());
+                    seedLegacy.keygen(&key.data, sizeof(key.data));
+                }
             }
             catch (const polyseed::error& ex) {
                 continue;
