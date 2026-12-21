@@ -52,18 +52,18 @@
   <array>
     <dict>
       <key>CFBundleURLName</key>
-      <string>monero Handler</string>
+      <string>wownero Handler</string>
       <key>CFBundleURLSchemes</key>
       <array>
-        <string>monero</string>
+        <string>wownero</string>
       </array>
     </dict>
     <dict>
       <key>CFBundleURLName</key>
-      <string>moneroseed Handler</string>
+      <string>wowneroseed Handler</string>
       <key>CFBundleURLSchemes</key>
       <array>
-        <string>moneroseed</string>
+        <string>wowneroseed</string>
       </array>
     </dict>
   </array>
